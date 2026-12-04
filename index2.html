@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form</title>
+</head>
+<style>
+    body {
+        background-color: lightpink;
+    }
+
+    h1 {
+        text-align: center;
+        background-color: lightblue;
+    }
+
+    p {
+        text-align: center;
+        background-color: lightgreen;
+    }
+
+    input [type="text"],
+    input[ type="email"] {
+        width: 300px;
+        height: 30px;
+        border-radius: 5px;
+    }
+</style>
+
+<body>
+    <h1>Registration Form</h1>
+    <p>
+        please fill in the form below to register.
+    </p>
+    Name:
+    <input type="text" id="name" name="name"><br><br>
+    Email:
+    <input type="email" id="email" name="email"><br><br>
+    Phone Number:
+    <input type="tel" id="phone" name="phone"><br><br>
+    Password:
+    <input type="password" id="password" name="password"><br><br>
+    Gender:
+    <input type="radio" value="male" name="gender"> Male
+    <input type="radio" value="female" name="gender"> Female
+    <br><br>
+    <input type="submit" id="submit" value="submit">
+</body>
+
+</html>
