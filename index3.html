@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Interactive Profile Page</title>
+    <style>
+        body {
+            background-color: light blue;
+        }
+
+        h1 {
+            color: dark rgb(2, 2, 16);
+            text-align: center;
+        }
+
+        h2 {
+            color: darkblack;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            background-color: lightblue;
+        }
+
+        button {
+
+            background-color: rgb(238, 144, 200);
+            color: darkblue;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>My Interactive Profile</h1>
+    <h1>Welcome to my profile page!</h1>
+    <h2>Name: Sneha S D</h2>
+    <h2>Short Introduction</h2>
+    <p>
+        I am Sneha S D, a passionate web developer with a keen interest in creating interactive and user-friendly web
+        applications. I have interest in HTML, CSS, JavaScript, and various front-end frameworks. My goal is to build
+        responsive and visually appealing websites that provide an excellent user experience.
+
+        In my free time, I enjoy exploring new technologies and contributing to open source projects. My short-term goal
+        is to complete many courses, and my long-term goal is to get placed in a reputed company.
+
+    </p>
+    <h2>Skills</h2>
+    <ul>
+        <li>c</li>
+        <li>python</li>
+        <li>java</li>
+    </ul>
+    <p id="demo"></p>
+    <button onclick=" display()">Click Me</button>
+    <script>
+        function display() {
+            document.getElementById("demo").innerHTML = "Thank you for visiting my profile page. I hope you found it informative and engaging.";
+        }
+    </script>
+</body>
+
+</html>
