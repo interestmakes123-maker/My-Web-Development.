@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Student Registration Form </title>
+    <style>
+        h1 {
+            text-align: center;
+            color: #5b4b9a;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 5px #b6a2e5;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #50317c;
+            transform: scale(1.02);
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: lightcoral;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        form {
+            background-color: white;
+            width: 380px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <form onsubmit="return validateform()">
+        <h1>Student Registration Form</h1>
+        Name:
+        <input type="text" id="name" name="name"><br><br>
+        Email:
+        <input type="email" id="email" name="email"><br><br>
+        Age:
+        <input type="number" id="age" name="age"><br><br>
+        Course:
+        <input type="text" id="course" name="course"><br><br>
+        Password:
+        <input type="password" id="password" name="password"><br><br>
+        <button type="submit">Register</button>
+        <p id="message"></p>
+    </form>
+
+    <script>
+        function validateform() {
+            var emailpattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            var namepattern = /^[a-zA-Z\s]+$/;
+            var passwordlengthpattern = /^.{8,}$/;
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var age = document.getElementById("age").value;
+            var password = document.getElementById("password").value;
+            if (name == "" || email == "" || age == "" || password == "") {
+                document.getElementById("message").innerHTML = "Please fill in all the required fields.";
+                document.getElementById("message").style.color = "red";
+                return false;
+            }
+            if (!namepattern.test(name)) {
+                document.getElementById("message").innerHTML = "Please enter a valid name (only letters and spaces are allowed).";
+                document.getElementById("message").style.color = "red";
+                return false;
+            }
+            if (!emailpattern.test(email)) {
+                document.getElementById("message").innerHTML = "Please enter a valid email address.";
+                document.getElementById("message").style.color = "red";
+                return false;
+            }
+            if (!passwordlengthpattern.test(password)) {
+                document.getElementById("message").innerHTML = "Please enter a password with at least 8 characters.";
+                document.getElementById("message").style.color = "red";
+                return false;
+            }
+            if (age < 18 || age > 100) {
+                document.getElementById("message").innerHTML = "Please enter a valid age between 18 and 100.";
+                document.getElementById("message").style.color = "red";
+                return false;
+            }
+
+            document.getElementById("message").innerHTML = "Registration successful!";
+            document.getElementById("message").style.color = "green";
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html>
