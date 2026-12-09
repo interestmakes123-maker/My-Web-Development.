@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Responsive Profile Card Selection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: lightblue;
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b4b9a;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .box {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        h2 {
+            color: #5b4b9a;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            color: #333;
+            font-size: 16px;
+        }
+
+        button {
+            width: 200px;
+            padding: 12px;
+            background-color: blueviolet;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #50317c;
+        }
+
+        .card.selected {
+            border: 3px solid blueviolet;
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Responsive Profile Card Selection</h1>
+
+    <div class="box">
+
+        <!-- First Profile -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" alt="Hema">
+
+            <h2>Hema</h2>
+            <h2>Web Developer</h2>
+
+            <p>I am a passionate web developer and a beginner in HTML, CSS, and JavaScript.</p>
+
+            <h2>Skills</h2>
+            <ul>
+                <li>Python</li>
+                <li>C</li>
+                <li>Java</li>
+            </ul>
+
+            <button onclick="selectCard(this)">View Profile</button>
+        </div>
+
+        <!-- Second Profile -->
+        <div class="card">
+            <img src="https://ictectphotos.b-cdn.net/Neha-Sharma.png" alt="Girl">
+
+            <h2>Riya</h2>
+            <h2>UI Designer</h2>
+
+            <p>I enjoy creating attractive and user-friendly website designs.</p>
+
+            <h2>Skills</h2>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Figma</li>
+            </ul>
+
+            <button onclick="selectCard(this)">View Profile</button>
+        </div>
+
+        <!-- Third Profile -->
+        <div class="card">
+            <img src="https://dl-file.cyberlink.com/web/content/profile_after_ca4d49b272.jpg" alt="Professional woman">
+
+            <h2>Diya</h2>
+            <h2>Programmer</h2>
+
+            <p>I enjoy learning programming languages and solving coding problems.</p>
+
+            <h2>Skills</h2>
+            <ul>
+                <li>Python</li>
+                <li>Java</li>
+                <li>C</li>
+            </ul>
+
+            <button onclick="selectCard(this)">View Profile</button>
+        </div>
+
+    </div>
+
+    <script>
+        function selectCard(button) {
+
+            let cards = document.querySelectorAll(".card");
+
+            cards.forEach(function (card) {
+                card.classList.remove("selected");
+            });
+
+            button.parentElement.classList.add("selected");
+
+        }
+    </script>
+
+</body>
+
+</html>
