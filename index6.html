@@ -1,0 +1,232 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6e6fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px lightgray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #b39ddb;
+            border-radius: 5px;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ad1457;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #f3e5f5;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+            opacity: 0.7;
+        }
+
+        .delete {
+            background-color: #d32f2f;
+        }
+
+        .delete:hover {
+            background-color: #b71c1c;
+        }
+
+        #message {
+            color: red;
+            text-align: center;
+        }
+
+        #count {
+            text-align: center;
+            color: #6a1b9a;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .input-area {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My To-Do List</h1>
+
+        <div class="input-area">
+            <input type="text" id="taskInput" placeholder="Enter your task">
+
+            <button id="addBtn">Add Task</button>
+        </div>
+
+        <p id="message"></p>
+
+        <ul id="taskList">
+        </ul>
+
+        <p id="count">Total Tasks: 0</p>
+
+    </div>
+
+    <script>
+
+        var input = document.getElementById("taskInput");
+
+        var addBtn = document.getElementById("addBtn");
+
+        var taskList = document.getElementById("taskList");
+
+        var message = document.getElementById("message");
+
+        var count = document.getElementById("count");
+
+
+        function addTask() {
+
+            var task = input.value.trim();
+
+            if (task === "") {
+                message.innerText = "Please enter a task!";
+                return;
+            }
+
+            message.innerText = "";
+
+            var li = document.createElement("li");
+
+            var span = document.createElement("span");
+
+            span.innerText = task;
+
+            var completeBtn = document.createElement("button");
+
+            completeBtn.innerText = "Complete";
+
+            completeBtn.addEventListener("click", function () {
+
+                span.classList.toggle("completed");
+
+            });
+
+            var deleteBtn = document.createElement("button");
+
+            deleteBtn.innerText = "Delete";
+
+            deleteBtn.classList.add("delete");
+
+            deleteBtn.addEventListener("click", function () {
+
+                li.remove();
+
+                updateCount();
+
+            });
+
+            li.appendChild(span);
+
+            li.appendChild(completeBtn);
+
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+
+            input.value = "";
+
+            updateCount();
+        }
+
+
+        function updateCount() {
+
+            var total = taskList.children.length;
+
+            count.innerText = "Total Tasks: " + total;
+
+        }
+
+
+        addBtn.addEventListener("click", addTask);
+
+
+        input.addEventListener("keypress", function (event) {
+
+            if (event.key === "Enter") {
+
+                addTask();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```
