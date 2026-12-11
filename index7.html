@@ -1,0 +1,166 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Quiz App</title>
+
+    <style>
+        body {
+            background-color: violet;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .quiz {
+            background-color: lightpink;
+            padding: 25px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        h1 {
+            text-align: center;
+            color: purple;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: purple;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: deeppink;
+        }
+
+        #result {
+            text-align: center;
+            font-weight: bold;
+            color: purple;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz">
+
+        <h1>My Quiz App</h1>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <p>1. Which language is used to style webpages?</p>
+                <input type="radio" name="q1" value="HTML"> HTML<br>
+                <input type="radio" name="q1" value="CSS"> CSS<br>
+                <input type="radio" name="q1" value="Java"> Java
+            </div>
+
+            <div class="question">
+                <p>2. Which language is used for webpage structure?</p>
+                <input type="radio" name="q2" value="CSS"> CSS<br>
+                <input type="radio" name="q2" value="HTML"> HTML<br>
+                <input type="radio" name="q2" value="Python"> Python
+            </div>
+
+            <div class="question">
+                <p>3. Which language is used for webpage interactivity?</p>
+                <input type="radio" name="q3" value="JavaScript"> JavaScript<br>
+                <input type="radio" name="q3" value="HTML"> HTML<br>
+                <input type="radio" name="q3" value="CSS"> CSS
+            </div>
+
+            <div class="question">
+                <p>4. Which tag is used to create a heading?</p>
+                <input type="radio" name="q4" value="p"> p<br>
+                <input type="radio" name="q4" value="h1"> h1<br>
+                <input type="radio" name="q4" value="br"> br
+            </div>
+
+            <div class="question">
+                <p>5. Which tag is used to create a button?</p>
+                <input type="radio" name="q5" value="button"> button<br>
+                <input type="radio" name="q5" value="img"> img<br>
+                <input type="radio" name="q5" value="div"> div
+            </div>
+
+            <center>
+                <button type="submit">Submit</button>
+                <button type="reset" onclick="resetQuiz()">Restart</button>
+            </center>
+
+        </form>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+
+        let form = document.getElementById("quizForm");
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            let answers = {
+                q1: "CSS",
+                q2: "HTML",
+                q3: "JavaScript",
+                q4: "h1",
+                q5: "button"
+            };
+
+            let score = 0;
+            let attempted = 0;
+
+            for (let question in answers) {
+
+                let selected = document.querySelector(
+                    'input[name="' + question + '"]:checked'
+                );
+
+                if (selected) {
+                    attempted++;
+
+                    if (selected.value == answers[question]) {
+                        score++;
+                    }
+                }
+            }
+
+            if (attempted < 5) {
+                document.getElementById("result").innerHTML =
+                    "Please answer all questions!";
+            }
+            else {
+                document.getElementById("result").innerHTML =
+                    "Your Score: " + score + "/5";
+            }
+
+        });
+
+        function resetQuiz() {
+            document.getElementById("result").innerHTML = "";
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
