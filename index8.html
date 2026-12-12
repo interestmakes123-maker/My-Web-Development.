@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Background Color Changer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #ffe4f0;
+            text-align: center;
+            padding: 50px;
+            transition: background-color 0.5s;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 4px 12px #d8a6c5;
+        }
+
+        h1 {
+            color: #a64d79;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        .pink {
+            background-color: #ffb6d5;
+        }
+
+        .lavender {
+            background-color: #d8b4fe;
+        }
+
+        .purple {
+            background-color: #c4a1ff;
+        }
+
+        .peach {
+            background-color: #ffd1ba;
+        }
+
+        .rose {
+            background-color: #f48fb1;
+        }
+
+        .reset {
+            background-color: #a64d79;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Background Color Changer</h1>
+
+        <p>Choose your favourite background color!</p>
+
+        <button class="pink" onclick="changeColor('#ffb6d5')">
+            Baby Pink
+        </button>
+
+        <button class="lavender" onclick="changeColor('#d8b4fe')">
+            Lavender
+        </button>
+
+        <button class="purple" onclick="changeColor('#c4a1ff')">
+            Pastel Purple
+        </button>
+
+        <button class="peach" onclick="changeColor('#ffd1ba')">
+            Peach Pink
+        </button>
+
+        <button class="rose" onclick="changeColor('#f48fb1')">
+            Rose Pink
+        </button>
+
+        <br>
+
+        <button class="reset" onclick="resetColor()">
+            Reset
+        </button>
+
+        <h3 id="result">Selected Color: Baby Pink</h3>
+
+    </div>
+
+    <script>
+
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+
+            document.getElementById("result").innerHTML =
+                "Background Color Changed!";
+        }
+
+        function resetColor() {
+            document.body.style.backgroundColor = "#ffe4f0";
+
+            document.getElementById("result").innerHTML =
+                "Selected Color: Baby Pink";
+        }
+
+    </script>
+
+</body>
+
+</html>
