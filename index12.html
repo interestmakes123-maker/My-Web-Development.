@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+
+<head>
+    <title> password strength checker</title>
+    <style>
+        h1 {
+            color: maroon;
+            text-align: center;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, pink, violet)
+        }
+
+        .pass {
+            color: blueviolet;
+            background-color: aquamarine;
+            width: 400px;
+            box-shadow: 0px 8px 8px blueviolet;
+            padding: 40px;
+            border-radius: 10px;
+
+        }
+
+        Button {
+            color: black;
+            background-color: aqua
+        }
+
+        .bar {
+            width: 100%;
+            height: 10px;
+            background-color: WHITE;
+            border-radius: 10px;
+        }
+
+        #strength {
+            height: 10px;
+            width: 0%;
+            border-radius: 10px;
+        }
+
+        #length,
+        #upper,
+        #lower,
+        #number,
+        #special {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pass">
+        <h1> Password Strength Checker</h1>
+        <label>Enter the Password:</label>
+        <br><br>
+        <input type="password" id="password" placeholder="enter the password" oninput="checkpassword()">
+        <button onclick="showpassword()" id="showpassword">👁</button>
+        
+        <br><br>
+        <p id="message"> Result:</p>
+        <div class="bar">
+            <div id="strength"></div>
+        </div>
+        <h3>Password Requirements</h3>
+
+        <p id="length">❌ At least 8 characters</p>
+        <p id="upper">❌ One uppercase letter</p>
+        <p id="lower">❌ One lowercase letter</p>
+        <p id="number">❌ One number</p>
+        <p id="special">❌ One special character</p>
+    </div>
+    <script>
+        
+
+            function checkpassword() {
+
+                let password = document.getElementById("password").value;
+                let count = 0;
+                if (password.length >= 8) {
+                    document.getElementById("length").textContent = "✓ At least 8 characters";
+                }
+                else {
+                    document.getElementById("length").textContent = "❌ At least 8 characters";
+                }
+
+                if (/[A-Z]/.test(password)) {
+                    document.getElementById("upper").textContent = "✓ One uppercase letter";
+                }
+                else {
+                    document.getElementById("upper").textContent = "❌ One uppercase letter";
+                }
+
+                if (/[a-z]/.test(password)) {
+                    document.getElementById("lower").textContent = "✓ One lowercase letter";
+                }
+                else {
+                    document.getElementById("lower").textContent = "❌ One lowercase letter";
+                }
+
+                if (/[0-9]/.test(password)) {
+                    document.getElementById("number").textContent = "✓ One number";
+                }
+                else {
+                    document.getElementById("number").textContent = "❌ One number";
+                }
+
+                if (/[@#!%]/.test(password)) {
+                    document.getElementById("special").textContent = "✓ One special character";
+                }
+                else {
+                    document.getElementById("special").textContent = "❌ One special character";
+                }
+
+                if (password.length >= 8) {
+                    count++;
+                }
+
+                if (/[A-Z]/.test(password)) {
+                    count++;
+                }
+
+                if (/[a-z]/.test(password)) {
+                    count++;
+                }
+
+                if (/[0-9]/.test(password)) {
+                    count++;
+                }
+
+                if (/[@#!%]/.test(password)) {
+                    count++;
+                }
+
+                let bar = document.getElementById("strength");
+
+                if (count <= 2) {
+                    document.getElementById("message").textContent = "Weak Password";
+                    bar.style.width = "20%";
+                    bar.style.backgroundColor = "red";
+                }
+                else if (count <= 4) {
+                    document.getElementById("message").textContent = "Medium Password";
+                    bar.style.width = "60%";
+                    bar.style.backgroundColor = "orange";
+                }
+                else {
+                    document.getElementById("message").textContent = "Strong Password";
+                    bar.style.width = "100%";
+                    bar.style.backgroundColor = "green";
+                }
+            }
+
+        
+        function showpassword() {
+            let pass = document.getElementById("password");
+            if (pass.type == "password") {
+                pass.type = "text";
+            }
+            else {
+                pass.type = "password";
+            }
+        }
+
+
+    </script>
+
+</body>
+
+</html>
