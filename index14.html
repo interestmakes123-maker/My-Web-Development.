@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #e6e0ff, #dff5ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(100, 70, 130, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #74558f;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f1ff;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .score h3 {
+            color: #9876b5;
+            font-size: 15px;
+        }
+
+        .score p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #74558f;
+            margin-top: 8px;
+        }
+
+        h2 {
+            color: #80649b;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .choice {
+            width: 115px;
+            height: 115px;
+            border: 2px solid #e8d9f5;
+            border-radius: 20px;
+            background: white;
+            font-size: 42px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .choice span {
+            display: block;
+            font-size: 14px;
+            color: #80649b;
+            margin-top: 8px;
+        }
+
+        .choice:hover {
+            transform: translateY(-8px);
+            background: #f6eaff;
+            border-color: #b994d6;
+            box-shadow: 0 8px 18px #ddc7ef;
+        }
+
+        .result-box {
+            background: #f8f1ff;
+            padding: 22px;
+            border-radius: 18px;
+            margin-top: 30px;
+        }
+
+        .result-box p {
+            color: #80649b;
+            margin: 10px;
+            font-size: 15px;
+        }
+
+        #result {
+            font-size: 23px;
+            font-weight: bold;
+            color: #a06fc0;
+            margin-top: 15px;
+        }
+
+        #message {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .restart {
+            margin-top: 25px;
+            padding: 13px 35px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #bd91db, #e5a5ca);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .restart:hover {
+            transform: scale(1.06);
+            box-shadow: 0 5px 15px #d8b6e9;
+        }
+
+        @media(max-width: 450px) {
+            .container {
+                padding: 22px 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .choice {
+                width: 90px;
+                height: 100px;
+                font-size: 32px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎀 Rock Paper Scissors</h1>
+        <p class="subtitle">A little game of luck & fun ✨</p>
+
+        <div class="scoreboard">
+
+            <div class="score">
+                <h3>YOU</h3>
+                <p id="userscore">0</p>
+            </div>
+
+            <div class="score">
+                <h3>COMPUTER</h3>
+                <p id="comscore">0</p>
+            </div>
+
+        </div>
+
+        <h2>Choose Your Move 💗</h2>
+
+        <div class="choices">
+
+            <button class="choice" onclick="playgame('rock')">
+                ✊
+                <span>Rock</span>
+            </button>
+
+            <button class="choice" onclick="playgame('paper')">
+                📄
+                <span>Paper</span>
+            </button>
+
+            <button class="choice" onclick="playgame('scissors')">
+                ✂️
+                <span>Scissors</span>
+            </button>
+
+        </div>
+
+        <div class="result-box">
+
+            <p id="userchoice">Your choice: -</p>
+
+            <p id="computerchoice">Computer choice: -</p>
+
+            <div id="result">Let's Play! 🌸</div>
+
+            <p id="message">Choose an option to start the game.</p>
+
+        </div>
+
+        <button class="restart" onclick="restartgame()">
+            ↻ Restart Game
+        </button>
+
+    </div>
+
+
+    <script>
+
+        let userscore = 0;
+        let comscore = 0;
+
+        function playgame(user) {
+
+            let options = ["rock", "paper", "scissors"];
+
+            let random = Math.floor(Math.random() * 3);
+
+            let computer = options[random];
+
+            document.getElementById("userchoice").innerHTML =
+                "Your choice: " + user;
+
+            document.getElementById("computerchoice").innerHTML =
+                "Computer choice: " + computer;
+
+            if (user === computer) {
+
+                document.getElementById("result").innerHTML = "It's a Draw! 🤝";
+
+                document.getElementById("message").innerHTML =
+                    "Great minds think alike!";
+
+            }
+
+            else if (
+                (user === "rock" && computer === "scissors") ||
+                (user === "paper" && computer === "rock") ||
+                (user === "scissors" && computer === "paper")
+            ) {
+
+                userscore++;
+
+                document.getElementById("result").innerHTML =
+                    "You Win! 🎉";
+
+                document.getElementById("message").innerHTML =
+                    "Amazing! You won this round 💗";
+
+            }
+
+            else {
+
+                comscore++;
+
+                document.getElementById("result").innerHTML =
+                    "You Lose! 💻";
+
+                document.getElementById("message").innerHTML =
+                    "Oops! Try again 🌷";
+
+            }
+
+            document.getElementById("userscore").innerHTML = userscore;
+
+            document.getElementById("comscore").innerHTML = comscore;
+
+        }
+
+
+        function restartgame() {
+
+            userscore = 0;
+            comscore = 0;
+
+            document.getElementById("userscore").innerHTML = 0;
+
+            document.getElementById("comscore").innerHTML = 0;
+
+            document.getElementById("userchoice").innerHTML =
+                "Your choice: -";
+
+            document.getElementById("computerchoice").innerHTML =
+                "Computer choice: -";
+
+            document.getElementById("result").innerHTML =
+                "Let's Play! 🌸";
+
+            document.getElementById("message").innerHTML =
+                "Choose an option to start the game.";
+
+        }
+
+    </script>
+
+</body>
+</html>
