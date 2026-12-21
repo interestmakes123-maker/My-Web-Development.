@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karton — Everyday Shopping & Packing Materials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --bg-accent: #eae5dc;
+      --surface: rgba(255, 254, 251, 0.92);
+      --surface-solid: #fffefb;
+      --text: #1c1917;
+      --muted: #68625b;
+      --accent: #2c4a5e;
+      --accent-hover: #1e3544;
+      --accent-soft: #e1ebf1;
+      --terracotta: #b85d3b;
+      --danger: #b43b3b;
+      --border: rgba(28, 25, 23, 0.11);
+      --shadow-sm: 0 4px 16px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 14px 34px rgba(28, 25, 23, 0.09);
+      --shadow-lg: 0 24px 60px rgba(28, 25, 23, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(44, 74, 94, 0.1), transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(184, 93, 59, 0.09), transparent 40%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-accent) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, .logo {
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Glass Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 0;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: inline-block;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(44, 74, 94, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Hero Banner */
+    .hero {
+      margin-top: 1.5rem;
+      padding: 2.2rem 2.4rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(125deg, #1d3544 0%, #2c4e63 62%, #3d6378 100%);
+      color: #fbfaf8;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(235, 195, 165, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #d3e4ee;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      line-height: 1.12;
+      max-width: 19ch;
+    }
+
+    .hero p {
+      color: rgba(251, 250, 248, 0.85);
+      max-width: 44ch;
+      margin-top: 0.65rem;
+      font-size: 0.96rem;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      background: rgba(255, 254, 251, 0.14);
+      color: #fbfaf8;
+      border: 1px solid rgba(255, 254, 251, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--surface-solid);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 365px;
+      gap: 1.75rem;
+      padding: 2rem 0 4rem;
+      align-items: start;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+    }
+
+    .result-count {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(44, 74, 94, 0.28);
+    }
+
+    .image-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-accent);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .product-card:hover .image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(255, 254, 251, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 1.05rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: #fbfaf8;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .cart-trigger {
+      background: var(--text);
+      color: #fbfaf8;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-badge {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 0.35rem;
+    }
+
+    /* Cart Panel */
+    .cart-backdrop {
+      display: none;
+    }
+
+    .cart-panel {
+      position: sticky;
+      top: 5.75rem;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h2 {
+      font-size: 1.3rem;
+    }
+
+    .btn-ghost {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cart-close {
+      display: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.35rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .cart-items {
+      list-style: none;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .cart-item-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .qty-btn.remove {
+      color: var(--danger);
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      background: var(--text);
+      color: #fbfaf8;
+      padding: 0.72rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      opacity: 0;
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Mobile Drawer */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(28, 25, 23, 0.45);
+        backdrop-filter: blur(4px);
+        z-index: 40;
+      }
+
+      .cart-backdrop.open {
+        display: block;
+      }
+
+      .cart-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(92vw, 390px);
+        border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+        z-index: 50;
+        transform: translateX(100%);
+        transition: transform 0.35s var(--ease);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cart-panel.open {
+        transform: translateX(0);
+      }
+
+      .cart-items {
+        flex: 1;
+        max-height: none;
+      }
+
+      .cart-close {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 1.5rem;
+      }
+
+      .search-box {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        Karton
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search totes, boxes, tape, stationery..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <button id="cartToggleBtn" class="cart-trigger" type="button" aria-expanded="false">
+        <span>Cart</span>
+        <span id="cartCount" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Featured supplies">
+      <div>
+        <div class="eyebrow">Day 15 · Shopping &amp; Packing Materials</div>
+        <h1>Smart supplies for moving, packing &amp; retail.</h1>
+        <p>Heavy-duty totes, kraft mailers, archival stationery, and everyday dispatch gear in one place.</p>
+      </div>
+
+      <div id="categoryPills" class="category-pills" role="group" aria-label="Filter by category">
+        <button class="pill active" data-category="All" type="button">All</button>
+        <button class="pill" data-category="Bags" type="button">Bags</button>
+        <button class="pill" data-category="Packing" type="button">Packing</button>
+        <button class="pill" data-category="Stationery" type="button">Stationery</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section aria-labelledby="catalogHeading">
+        <div class="section-header">
+          <h2 id="catalogHeading">Materials Catalog</h2>
+          <span id="resultCount" class="result-count"></span>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <div id="cartBackdrop" class="cart-backdrop"></div>
+      <aside id="cartPanel" class="cart-panel" aria-label="Shopping cart">
+        <div class="cart-header">
+          <h2>Shopping Cart</h2>
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            <button id="clearCartBtn" class="btn-ghost" type="button">Clear</button>
+            <button id="cartCloseBtn" class="cart-close" type="button" aria-label="Close cart">×</button>
+          </div>
+        </div>
+
+        <ul id="cartItems" class="cart-items"></ul>
+
+        <div class="cart-footer">
+          <div class="summary-line">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="total-line">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+          <button id="checkoutBtn" class="btn-checkout" type="button">Checkout</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Heavy Canvas Shopping Totes (3-Pack)",
+        category: "Bags",
+        description: "Reinforced gusset grocery & market totes with wide handles.",
+        price: 24.0,
+        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80",
+      },
+      {
+        id: 2,
+        name: "Corrugated Moving Boxes (10-Pack)",
+        category: "Packing",
+        description: "Double-wall kraft cartons sized for books, dishes, and gear.",
+        price: 32.5,
+        image: "https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=700&q=80",
+      },
+      {
+        id: 3,
+        name: "Kraft Bubble Mailers (25-Pack)",
+        category: "Packing",
+        description: "Padded self-seal envelopes for fragile parcels and returns.",
+        price: 19.0,
+        image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80",
+      },
+      {
+        id: 4,
+        name: "Acrylic Tape Dispenser & Rolls",
+        category: "Packing",
+        description: "Weighted desk dispenser with 4 crystal-clear sealing rolls.",
+        price: 14.5,
+        image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=700&q=80",
+      },
+      {
+        id: 5,
+        name: "Thermal Shipping Labels (500 ct)",
+        category: "Stationery",
+        description: "Smudge-proof 4x6 direct thermal labels with strong adhesive.",
+        price: 16.0,
+        image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80",
+      },
+      {
+        id: 6,
+        name: "Foldable Storage Crates (2-Pack)",
+        category: "Bags",
+        description: "Stackable utility crates that collapse flat when not in use.",
+        price: 36.0,
+        image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80",
+      },
+    ];
+
+    const cart = new Map();
+    let activeCategory = "All";
+    let searchQuery = "";
+    let toastTimer = null;
+
+    const productGrid = document.getElementById("productGrid");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("searchInput");
+    const categoryPills = document.getElementById("categoryPills");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const cartToggleBtn = document.getElementById("cartToggleBtn");
+    const cartCloseBtn = document.getElementById("cartCloseBtn");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const toastEl = document.getElementById("toast");
+
+    const formatPrice = (n) => `$${n.toFixed(2)}`;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = products.filter((p) => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">No supplies match your filter.</div>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="product-card">
+            <div class="image-wrap">
+              <span class="tag">${p.category}</span>
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3 class="product-title">${p.name}</h3>
+              <p class="product-desc">${p.description}</p>
+              <div class="card-footer">
+                <span class="price">${formatPrice(p.price)}</span>
+                <button class="btn-add" type="button" data-add="${p.id}">+ Add</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderCart() {
+      let count = 0;
+      let total = 0;
+
+      if (!cart.size) {
+        cartItemsEl.innerHTML = `<li class="empty-state">Your cart is currently empty.</li>`;
+        cartCountEl.textContent = "0";
+        cartTotalEl.textContent = formatPrice(0);
+        return;
+      }
+
+      const rows = [];
+      for (const { product, qty } of cart.values()) {
+        count += qty;
+        total += product.price * qty;
+        rows.push(`
+          <li class="cart-item">
+            <img src="${product.image}" alt="${product.name}" />
+            <div>
+              <div class="cart-item-title">${product.name}</div>
+              <div class="cart-item-sub">${formatPrice(product.price * qty)}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" data-dec="${product.id}" aria-label="Decrease quantity">−</button>
+              <span style="min-width:18px;text-align:center;font-size:0.84rem;font-weight:700;">${qty}</span>
+              <button class="qty-btn" type="button" data-inc="${product.id}" aria-label="Increase quantity">+</button>
+              <button class="qty-btn remove" type="button" data-del="${product.id}" aria-label="Remove item">×</button>
+            </div>
+          </li>
+        `);
+      }
+
+      cartItemsEl.innerHTML = rows.join("");
+      cartCountEl.textContent = String(count);
+      cartTotalEl.textContent = formatPrice(total);
+    }
+
+    function setDrawerOpen(open) {
+      cartPanel.classList.toggle("open", open);
+      cartBackdrop.classList.toggle("open", open);
+      cartToggleBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    productGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const id = Number(btn.dataset.add);
+      const product = products.find((p) => p.id === id);
+      if (!product) return;
+      const current = cart.get(id);
+      cart.set(id, { product, qty: current ? current.qty + 1 : 1 });
+      renderCart();
+      showToast(`Added ${product.name}`);
+    });
+
+    cartItemsEl.addEventListener("click", (e) => {
+      const inc = e.target.closest("[data-inc]");
+      const dec = e.target.closest("[data-dec]");
+      const del = e.target.closest("[data-del]");
+
+      if (inc) {
+        const id = Number(inc.dataset.inc);
+        const item = cart.get(id);
+        if (item) item.qty += 1;
+      } else if (dec) {
+        const id = Number(dec.dataset.dec);
+        const item = cart.get(id);
+        if (item && item.qty > 1) item.qty -= 1;
+        else cart.delete(id);
+      } else if (del) {
+        cart.delete(Number(del.dataset.del));
+      } else {
+        return;
+      }
+      renderCart();
+    });
+
+    clearCartBtn.addEventListener("click", () => {
+      cart.clear();
+      renderCart();
+      showToast("Cart cleared");
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (!cart.size) {
+        showToast("Add supplies before checking out");
+        return;
+      }
+      showToast(`Order placed for ${cartTotalEl.textContent}`);
+      cart.clear();
+      renderCart();
+      setDrawerOpen(false);
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    categoryPills.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-category]");
+      if (!pill) return;
+      activeCategory = pill.dataset.category;
+      categoryPills.querySelectorAll(".pill").forEach((el) => {
+        el.classList.toggle("active", el === pill);
+      });
+      renderProducts();
+    });
+
+    cartToggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 960) {
+        setDrawerOpen(!cartPanel.classList.contains("open"));
+      } else {
+        cartPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    cartCloseBtn.addEventListener("click", () => setDrawerOpen(false));
+    cartBackdrop.addEventListener("click", () => setDrawerOpen(false));
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
