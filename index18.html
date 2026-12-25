@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Character Counter</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1b103b, #542b91, #a66bea, #e0b5f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(20, 5, 50, 0.35);
+        }
+
+        h1 {
+            text-align: center;
+            color: #542b91;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        p {
+            color: #6b5a82;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 16px;
+            border: 2px solid #d8c4f3;
+            border-radius: 14px;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+            background: #faf7ff;
+            color: #33204d;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #914de0;
+            box-shadow: 0 0 10px rgba(145, 77, 224, 0.2);
+        }
+
+        .counter {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #65458a;
+            gap: 10px;
+        }
+
+        #charCount {
+            font-weight: bold;
+            color: #7438c5;
+        }
+
+        .warning {
+            color: #e04478;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: linear-gradient(135deg, #7138b9, #b05ce5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #54228e, #8739c9);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(100, 40, 160, 0.25);
+        }
+
+        .near-limit {
+            color: #e69a27 !important;
+        }
+
+        .limit-reached {
+            color: #e04478 !important;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Live Character Counter</h1>
+
+        <p>Start typing your message below:</p>
+
+        <textarea id="message" placeholder="Type something here..." maxlength="100"></textarea>
+
+        <div class="counter">
+            <span>Characters: <span id="charCount">0</span>/100</span>
+            <span>Words: <span id="wordCount">0</span></span>
+        </div>
+
+        <div class="counter">
+            <span id="remaining">Remaining: 100</span>
+        </div>
+
+        <div id="warning" class="warning">
+            Maximum character limit reached!
+        </div>
+
+        <button id="clearBtn">Clear Text</button>
+
+    </div>
+
+    <script>
+
+        const message = document.getElementById("message");
+        const charCount = document.getElementById("charCount");
+        const wordCount = document.getElementById("wordCount");
+        const remaining = document.getElementById("remaining");
+        const warning = document.getElementById("warning");
+        const clearBtn = document.getElementById("clearBtn");
+
+        const maxLimit = 100;
+
+        // Update counter while typing
+
+        message.addEventListener("input", function () {
+
+            let text = message.value;
+
+            let characters = text.length;
+
+            charCount.textContent = characters;
+
+            // Calculate word count
+
+            let words = text.trim() === ""
+                ? 0
+                : text.trim().split(/\s+/).length;
+
+            wordCount.textContent = words;
+
+            // Calculate remaining characters
+
+            let left = maxLimit - characters;
+
+            remaining.textContent = "Remaining: " + left;
+
+            charCount.classList.remove("near-limit", "limit-reached");
+
+            // Check character limit
+
+            if (characters >= maxLimit) {
+
+                charCount.classList.add("limit-reached");
+                warning.style.display = "block";
+
+            } else if (characters >= 80) {
+
+                charCount.classList.add("near-limit");
+                warning.style.display = "none";
+
+            } else {
+
+                warning.style.display = "none";
+
+            }
+
+        });
+
+        // Clear button
+
+        clearBtn.addEventListener("click", function () {
+
+            message.value = "";
+
+            charCount.textContent = 0;
+            wordCount.textContent = 0;
+            remaining.textContent = "Remaining: 100";
+
+            charCount.classList.remove("near-limit", "limit-reached");
+
+            warning.style.display = "none";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
